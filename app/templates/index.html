@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:950px;margin:40px auto;padding:0 18px;color:#222}
+    h1{margin-bottom:8px} .muted{color:#666}
+    form.add{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+    input{padding:9px;border:1px solid #bbb;border-radius:4px}
+    button{padding:9px 13px;border:0;border-radius:4px;background:#155eef;color:white;cursor:pointer}
+    button.delete{background:#b42318} table{width:100%;border-collapse:collapse}
+    th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+    td form{display:flex;gap:5px;flex-wrap:wrap}
+    .message{background:#eef6ff;padding:10px;margin:8px 0}
+  </style>
+</head>
+<body>
+  <h1>Student Management System</h1>
+  <p class="muted">Add, view, update and delete student records.</p>
+  {% with messages = get_flashed_messages() %}
+    {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  <h2>Add a student</h2>
+  <form class="add" action="{{ url_for('main.add_student') }}" method="post">
+    <input name="name" placeholder="Full name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="course" placeholder="Course" required>
+    <button type="submit">Add student</button>
+  </form>
+  <h2>Students</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for student in students %}
+      <tr>
+        <td>{{ student.id }}</td><td>{{ student.name }}</td><td>{{ student.email }}</td><td>{{ student.course }}</td>
+        <td>
+          <form action="{{ url_for('main.update_student', student_id=student.id) }}" method="post">
+            <input name="name" value="{{ student.name }}" required>
+            <input name="email" type="email" value="{{ student.email }}" required>
+            <input name="course" value="{{ student.course }}" required>
+            <button type="submit">Update</button>
+          </form>
+          <form action="{{ url_for('main.delete_student', student_id=student.id) }}" method="post" style="margin-top:5px">
+            <button class="delete" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No students added yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

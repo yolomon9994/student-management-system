@@ -1,0 +1,14 @@
+---
+- name: Configure local application environment
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Ensure application workspace exists
+      ansible.builtin.file:
+        path: "{{ lookup('env', 'HOME') }}/student-management-workspace"
+        state: directory
+        mode: '0755'
+
+    - name: Ensure Python virtual environment support is available
+      ansible.builtin.command: python3 -m venv --help
+      changed_when: false
